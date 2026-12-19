@@ -102,7 +102,7 @@ jobs:
             ${{ env.FRONTEND_IMAGE }}:latest
 
       - name: Trivy vulnerability scan (Backend)
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.BACKEND_IMAGE }}:${{ steps.vars.outputs.tag }}
           format: 'table'
@@ -111,7 +111,7 @@ jobs:
           severity: 'CRITICAL,HIGH'
 
       - name: Trivy vulnerability scan (Frontend)
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.FRONTEND_IMAGE }}:${{ steps.vars.outputs.tag }}
           format: 'table'
