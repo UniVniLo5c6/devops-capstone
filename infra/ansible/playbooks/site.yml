@@ -1,0 +1,7 @@
+---
+- name: Configure and harden TaskFlow target Linux servers
+  hosts: webservers
+  become: true
+  roles:
+    - common
+    - webserver

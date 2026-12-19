@@ -1,0 +1,17 @@
+---
+- name: Install Nginx web server
+  apt:
+    name: nginx
+    state: present
+
+- name: Deploy dynamic server info page from Jinja2 template
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    owner: www-data
+    group: www-data
+    mode: '0644'
+
+- name: Ensure Nginx is running (container-friendly check)
+  shell: "pgrep nginx || nginx"
+  changed_when: false

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ inventory_hostname }} — Managed by Ansible</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #e2e8f0; padding: 3rem; }
+    .card { max-width: 520px; margin: auto; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.5rem; }
+    h1 { color: #38bdf8; margin-bottom: 0.75rem; }
+    li { margin: 0.5rem 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Provisioned by Ansible</h1>
+    <ul>
+      <li><strong>Hostname:</strong> {{ ansible_hostname }}</li>
+      <li><strong>Inventory Name:</strong> {{ inventory_hostname }}</li>
+      <li><strong>Role:</strong> {{ server_role }}</li>
+      <li><strong>Environment:</strong> {{ env_name }}</li>
+      <li><strong>OS:</strong> {{ ansible_distribution }} {{ ansible_distribution_version }}</li>
+    </ul>
+  </div>
+</body>
+</html>

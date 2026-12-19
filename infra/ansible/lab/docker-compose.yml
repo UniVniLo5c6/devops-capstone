@@ -1,0 +1,21 @@
+# Dựng 2 máy chủ Ubuntu giả lập có SSH để thực hành Ansible Playbook:
+#   cd infra/ansible/lab && docker compose up -d --build
+# Tắt sau khi thực hành xong:
+#   docker compose down
+
+services:
+  server-1:
+    build: .
+    container_name: ansible-target-1
+    hostname: web-server-1
+    ports:
+      - "2221:22"
+      - "8091:80"
+
+  server-2:
+    build: .
+    container_name: ansible-target-2
+    hostname: web-server-2
+    ports:
+      - "2222:22"
+      - "8092:80"
