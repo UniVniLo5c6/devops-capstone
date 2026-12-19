@@ -1,0 +1,21 @@
+# Chạy Jenkins cục bộ khi cần thực hành Jenkinsfile:
+#   cd infra/jenkins && docker compose up -d
+# Truy cập: http://localhost:8090
+# Lấy mật khẩu lần đầu: docker exec taskflow-jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+# Tắt khi không dùng để tiết kiệm RAM: docker compose down
+
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk17
+    container_name: taskflow-jenkins
+    user: root
+    ports:
+      - "8090:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
