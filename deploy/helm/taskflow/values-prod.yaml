@@ -1,0 +1,15 @@
+environment: prod
+appVersion: "1.0.0"
+
+frontend:
+  replicas: 2
+  image:
+    tag: "1.0.0"
+
+backend:
+  replicas: 2
+  image:
+    tag: "1.0.0"
+
+ingress:
+  host: prod.taskflow.localtest.me
